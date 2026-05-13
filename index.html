@@ -135,6 +135,101 @@
   .tip-card li { padding: 5px 0; color: #6B5B8A; font-size: 0.93em; padding-left: 20px; position: relative; }
   .tip-card li::before { content: "✿"; position: absolute; left: 0; color: #E879A8; font-weight: bold; }
 
+  /* Monthly Planner */
+  .monthly-planner {
+    background: rgba(255,255,255,0.92); border-radius: 22px; padding: 25px;
+    margin-bottom: 25px; box-shadow: 0 10px 30px rgba(167,139,250,0.18);
+    border: 2px solid rgba(255,255,255,0.6); backdrop-filter: blur(10px);
+  }
+  .monthly-planner h2 { font-size: 1.5em; color: #7B5BA6; margin-bottom: 8px; }
+  .monthly-planner .planner-sub { color: #A78BFA; margin-bottom: 18px; font-size: 0.95em; }
+  .year-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .year-tab {
+    padding: 10px 22px; background: linear-gradient(135deg,#FFF0F5,#F0E5FF);
+    border: 2px solid #FFE5EC; border-radius: 20px; cursor: pointer;
+    font-weight: 600; color: #7B5BA6; transition: all 0.3s; font-size: 0.95em;
+  }
+  .year-tab:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(167,139,250,0.2); }
+  .year-tab.active {
+    background: linear-gradient(135deg,#FFB6D5,#C7B8EA);
+    color: white; border-color: transparent;
+    box-shadow: 0 6px 15px rgba(255,182,213,0.4);
+  }
+  .months-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px; margin-bottom: 20px;
+  }
+  .month-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 5px 15px rgba(167,139,250,0.15); transition: all 0.3s;
+    border: 1.5px solid rgba(255,229,236,0.5);
+  }
+  .month-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(167,139,250,0.3); }
+  .month-hero {
+    height: 130px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .month-hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.7;
+  }
+  .month-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--c1, #FFB6D5), var(--c2, #C7B8EA));
+    opacity: 0.55; z-index: 1;
+  }
+  .month-hero .month-emoji {
+    position: relative; z-index: 2; font-size: 3em;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.3); filter: drop-shadow(0 2px 5px rgba(255,255,255,0.5));
+  }
+  .month-hero .month-label {
+    position: absolute; bottom: 8px; left: 14px; z-index: 2;
+    color: white; font-weight: 700; font-size: 1.05em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .month-content { padding: 16px; }
+  .month-season {
+    display: inline-block; padding: 4px 12px; border-radius: 15px;
+    font-size: 0.78em; font-weight: 600; margin-bottom: 10px;
+  }
+  .temp-row {
+    display: flex; gap: 6px; font-size: 0.82em; color: #6B5B8A;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .temp-row span {
+    background: linear-gradient(135deg,#F0E5FF,#FFF0F5);
+    padding: 3px 9px; border-radius: 10px; border: 1px solid #FFE5EC;
+  }
+  .dest-row { font-size: 0.88em; color: #6B5B8A; margin-bottom: 6px; line-height: 1.55; }
+  .dest-row strong { color: #7B5BA6; }
+
+  .year-events-section {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 2px dashed #FFE5EC;
+  }
+  .year-events-section.hidden { display: none; }
+  .year-events-section h3 {
+    color: #7B5BA6; font-size: 1.25em; margin-bottom: 14px;
+  }
+  .events-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;
+  }
+  .event-item {
+    padding: 13px 16px; background: linear-gradient(135deg,#FFF9E6,#FFE9D5);
+    border-radius: 12px; border-left: 4px solid #FFD89B;
+    font-size: 0.92em; color: #6B5B8A;
+  }
+  .event-item.long {
+    background: linear-gradient(135deg,#FFE5EC,#FFCCD9);
+    border-left-color: #FF9FB5;
+  }
+  .event-item.star {
+    background: linear-gradient(135deg,#FFE5EC,#F0E5FF);
+    border-left-color: #C7B8EA;
+  }
+  .event-item .ev-date { font-weight: 700; color: #7B5BA6; margin-bottom: 4px; }
+  .event-item .ev-tip { color: #B8763D; font-size: 0.85em; margin-top: 5px; font-style: italic; }
+
   /* Modal Styles */
   .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -216,6 +311,425 @@
   <p class="subtitle">วางแผนทริปไทย-ต่างประเทศ + ลางานตามวันหยุดนักขัตฤกษ์ล่วงหน้า 6 เดือน - 1 ปี</p>
   <div class="today-info">📅 วันนี้: 13 พฤษภาคม 2026 | 👆 คลิกที่สถานที่เพื่อดูรายละเอียดและการเตรียมตัว</div>
 </header>
+
+<div class="monthly-planner">
+  <h2>📅 ตารางเที่ยวรายเดือน + แผนล่วงหน้า 2027 - 2030</h2>
+  <p class="planner-sub">ตารางอุณหภูมิ + สถานที่แนะนำ (ใช้ได้ทุกปี) — กดเลือกปีเพื่อดูวันหยุดและกลยุทธ์ลางาน</p>
+
+  <div class="year-tabs">
+    <button class="year-tab active" onclick="showYear(event,'all')">📆 ภาพรวมทั้งปี</button>
+    <button class="year-tab" onclick="showYear(event,'2027')">🌟 2027</button>
+    <button class="year-tab" onclick="showYear(event,'2028')">2028</button>
+    <button class="year-tab" onclick="showYear(event,'2029')">2029</button>
+    <button class="year-tab" onclick="showYear(event,'2030')">2030</button>
+  </div>
+
+  <div class="months-grid">
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#C7CEEA;--c2:#DCD3FF">
+        <img src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">❄️</span>
+        <span class="month-label">มกราคม / January</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#DCD3FF;color:#5B4B8A">ฤดูหนาว · Winter</span>
+        <div class="temp-row"><span>🇹🇭 18-28°C</span><span>🇯🇵 -5~8°C</span><span>🇰🇷 -10~5°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> เชียงใหม่, ภูชี้ฟ้า, ภูเก็ต, กระบี่</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ฟินแลนด์ออโรร่า, ฮอกไกโดสกี, เกาหลีสกี, ไต้หวัน</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#C7CEEA;--c2:#FFC8DD">
+        <img src="https://images.unsplash.com/photo-1551636898-47668aa61de2?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🏮</span>
+        <span class="month-label">กุมภาพันธ์ / February</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#DCD3FF;color:#5B4B8A">ปลายหนาว · Late Winter</span>
+        <div class="temp-row"><span>🇹🇭 20-30°C</span><span>🇯🇵 0~10°C</span><span>🇹🇼 14~20°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> ดอยอินทนนท์, ภูเก็ต, เกาะพีพี</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> Sapporo Snow Festival, ไต้หวันโคมไฟ, เกาหลีปลายหนาว</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#FFB6B9;--c2:#FFDAC1">
+        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🏝️</span>
+        <span class="month-label">มีนาคม / March</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#FFDAC1;color:#9A3412">ร้อนเริ่ม · Spring</span>
+        <div class="temp-row"><span>🇹🇭 25-35°C</span><span>🇯🇵 8~15°C</span><span>🇰🇷 5~12°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> เกาะลิเป๊, สิมิลัน, เกาะตาชัย</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ญี่ปุ่นซากุระเริ่ม, ไต้หวัน, เนเธอร์แลนด์ทิวลิป</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#FFB6D5;--c2:#FFDAC1">
+        <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🌸</span>
+        <span class="month-label">เมษายน / April</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#FFB6B9;color:#9A3412">ร้อนสุด · Peak Spring</span>
+        <div class="temp-row"><span>🇹🇭 28-38°C</span><span>🇯🇵 12~18°C</span><span>🇳🇱 8~15°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> สงกรานต์เชียงใหม่, สมุย, เกาะช้าง</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ญี่ปุ่นซากุระพีค, ปูซาน Jinhae, ฮอลแลนด์ทุ่งทิวลิป</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#FFC8DD;--c2:#B5EAD7">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🌷</span>
+        <span class="month-label">พฤษภาคม / May</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#B5EAD7;color:#2E8B5C">ร้อน-ฝนต้น · Late Spring</span>
+        <div class="temp-row"><span>🇹🇭 27-36°C</span><span>🇯🇵 18~23°C</span><span>🇪🇺 15~22°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> เขาใหญ่, น่าน (ก่อนนาเขียวเข้ม)</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> Golden Week ญี่ปุ่น, ยุโรปสปริง, เกาหลี</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#A2D5F2;--c2:#B5EAD7">
+        <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">💜</span>
+        <span class="month-label">มิถุนายน / June</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#B5EAD7;color:#2E8B5C">ฝน · Rainy</span>
+        <div class="temp-row"><span>🇹🇭 26-33°C</span><span>🇯🇵 22~26°C</span><span>🇪🇺 18~25°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> น่าน, เขาใหญ่, แม่ฮ่องสอน (ปายเริ่มเขียว)</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ฮอกไกโดลาเวนเดอร์เริ่ม, ยุโรป High Season, ไอซ์แลนด์</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#B5EAD7;--c2:#A2D5F2">
+        <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🌾</span>
+        <span class="month-label">กรกฎาคม / July</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#B5EAD7;color:#2E8B5C">ฝน · Rainy</span>
+        <div class="temp-row"><span>🇹🇭 25-32°C</span><span>🇯🇵 25~30°C</span><span>🇮🇸 10~14°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> น่าน (นาเขียวพีค), เกาะเต่า, อ่าวไทย</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ฮอกไกโดลาเวนเดอร์พีค, ไอซ์แลนด์, นอร์เวย์</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#A2D5F2;--c2:#C7CEEA">
+        <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">⛰️</span>
+        <span class="month-label">สิงหาคม / August</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#B5EAD7;color:#2E8B5C">ฝนหนัก · Peak Rainy</span>
+        <div class="temp-row"><span>🇹🇭 25-32°C</span><span>🇯🇵 27~32°C</span><span>🇪🇺 22~30°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> แม่ฮ่องสอนหมอก, น่าน, ปาย</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ยุโรปร้อนสุด, สวิตเซอร์แลนด์, จิ่วจ้ายโกว</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#B5EAD7;--c2:#FFE5B4">
+        <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🍃</span>
+        <span class="month-label">กันยายน / September</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#B5EAD7;color:#2E8B5C">ฝน · Rainy</span>
+        <div class="temp-row"><span>🇹🇭 24-32°C</span><span>🇯🇵 23~28°C</span><span>🇰🇷 18~25°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> น่าน (นาเริ่มเปลี่ยน), แม่ฮ่องสอน, ภูทับเบิก</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> เกาหลีเริ่มใบไม้เปลี่ยนสี, จีนจิ่วจ้ายโกว, เยอรมนี Oktoberfest</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#FFC8DD;--c2:#FFE5B4">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🍁</span>
+        <span class="month-label">ตุลาคม / October</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#FFE5B4;color:#9A3412">ปลายฝน · Autumn</span>
+        <div class="temp-row"><span>🇹🇭 25-32°C</span><span>🇯🇵 18~23°C</span><span>🇰🇷 12~20°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> น่านนาทอง, แม่ฮ่องสอน, เริ่มหน้าหนาวเหนือ</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> เกาหลีใบไม้แดงพีค, แคนาดา Maple, ปักกิ่ง</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#FFE5B4;--c2:#FFB6D5">
+        <img src="https://images.unsplash.com/photo-1545569310-c55ec5b13b35?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🍂</span>
+        <span class="month-label">พฤศจิกายน / November</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#FFE5B4;color:#9A3412">หนาวเริ่ม · Autumn</span>
+        <div class="temp-row"><span>🇹🇭 22-30°C</span><span>🇯🇵 10~17°C</span><span>🇰🇷 5~13°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> ทุ่งบัวตอง, เชียงใหม่, ลอยกระทง</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> เกียวโตโมมิจิพีค, ไต้หวัน, ฮ่องกง</div>
+      </div>
+    </div>
+
+    <div class="month-card">
+      <div class="month-hero" style="--c1:#C7CEEA;--c2:#FFB6D5">
+        <img src="https://images.unsplash.com/photo-1542640244-7e672d6cef4e?w=600&q=80&auto=format&fit=crop" alt="" onerror="this.style.display='none'">
+        <span class="month-emoji">🎄</span>
+        <span class="month-label">ธันวาคม / December</span>
+      </div>
+      <div class="month-content">
+        <span class="month-season" style="background:#DCD3FF;color:#5B4B8A">ฤดูหนาว · Winter</span>
+        <div class="temp-row"><span>🇹🇭 18-28°C</span><span>🇯🇵 5~12°C</span><span>🇫🇮 -10~0°C</span></div>
+        <div class="dest-row"><strong>🇹🇭 ใน:</strong> ภูชี้ฟ้า, เชียงราย, เกาะพีพี, ภูเก็ต</div>
+        <div class="dest-row"><strong>🌍 นอก:</strong> ฟินแลนด์ออโรร่า + บ้านซานต้า, ปีใหม่ญี่ปุ่น/เกาหลี</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="year-events-section" id="events-all">
+    <h3>📌 ภาพรวม - กลยุทธ์ลาวันหยุดยาว (2027-2030)</h3>
+    <div class="events-list">
+      <div class="event-item star">
+        <div class="ev-date">⭐ สงกรานต์ 13-15 เม.ย. ทุกปี</div>
+        <div>วันหยุดยาวที่สุด ลา 1-2 วัน = 9 วัน</div>
+        <div class="ev-tip">เหมาะเที่ยวยุโรป/อเมริกาที่ต้องบินไกล</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">🌸 ก.ค.-ส.ค. (ร.10 + อาสาฬหบูชา + เข้าพรรษา)</div>
+        <div>3 วันหยุดติดกัน ลา 1-2 = 7-9 วัน</div>
+        <div class="ev-tip">ทริปฮอกไกโดลาเวนเดอร์, ยุโรปฤดูร้อน</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">🍁 ต.ค. (ร.9 + ปิยมหาราช)</div>
+        <div>2 วันหยุดในเดือนเดียว</div>
+        <div class="ev-tip">เกาหลี/ญี่ปุ่นใบไม้เปลี่ยนสี</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">🎄 ปลาย ธ.ค. - ต้น ม.ค.</div>
+        <div>วันพ่อ + รัฐธรรมนูญ + ปีใหม่</div>
+        <div class="ev-tip">ทริปสกีฤดูหนาว, ปีใหม่ตปท.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="year-events-section hidden" id="events-2027">
+    <h3>🌟 ปี 2027 - วันหยุดยาวที่ดีที่สุด</h3>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="ev-date">1 ม.ค. 2027 (ศุกร์)</div>
+        <div>ปีใหม่ → หยุด 3 วันธรรมชาติ</div>
+        <div class="ev-tip">ลา 4-5 ม.ค. = 5 วัน</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">6 เม.ย. 2027 (อังคาร)</div>
+        <div>วันจักรี → ลา 5 เม.ย. = 4 วัน</div>
+        <div class="ev-tip">ญี่ปุ่นซากุระยังบาน</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 13-15 เม.ย. 2027 (อ.-พฤ.)</div>
+        <div>สงกรานต์ → ลา 16 ศ. = 9 วัน!</div>
+        <div class="ev-tip">ทริปยุโรป/อเมริกา 10-18 เม.ย.</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">1-4 พ.ค. 2027 (ส.-อ.)</div>
+        <div>แรงงาน + ฉัตรมงคล = 4 วันต่อ</div>
+        <div class="ev-tip">ทริปเกาะลิเป๊ก่อนปิดมรสุม</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 28-30 ก.ค. 2027 (พ.-ศ.)</div>
+        <div>ร.10 + อาสาฬหบูชา + เข้าพรรษา</div>
+        <div class="ev-tip">ลา 26-27 = 9 วัน ฮอกไกโดลาเวนเดอร์</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">12 ส.ค. 2027 (พฤหัส)</div>
+        <div>วันแม่ → ลา 13 ศ. = 4 วัน</div>
+        <div class="ev-tip">ทริปประเทศใกล้ เกาหลี/เวียดนาม</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">13 ต.ค. 2027 (พุธ)</div>
+        <div>ร.9 → ลา 12 อ. = 4 วัน</div>
+        <div class="ev-tip">น่านนาทอง, แม่ฮ่องสอน</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">10-12 ธ.ค. 2027 (ศ.-อา.)</div>
+        <div>รัฐธรรมนูญ = 3 วันธรรมชาติ</div>
+        <div class="ev-tip">เชียงใหม่หน้าหนาว, ทะเลหมอก</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 31 ธ.ค. - 3 ม.ค. 2028 (ศ.-อา.)</div>
+        <div>ส่งท้ายปี + ปีใหม่ = 4 วัน</div>
+        <div class="ev-tip">ลา 28-30 ธ.ค. = 9 วัน ปีใหม่ตปท.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="year-events-section hidden" id="events-2028">
+    <h3>🌟 ปี 2028 - วันหยุดยาว (ปีอธิกสุรทิน Leap Year)</h3>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="ev-date">1 ม.ค. 2028 (เสาร์)</div>
+        <div>ปีใหม่ → ชดเชย จ. = 3 วัน</div>
+        <div class="ev-tip">ทริปสั้นไต้หวัน/เกาหลี</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">6-9 เม.ย. 2028 (พฤ.-อา.)</div>
+        <div>วันจักรี → ลา 7 ศ. = 4 วัน</div>
+        <div class="ev-tip">ญี่ปุ่นซากุระ</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 13-17 เม.ย. 2028 (พฤ.-จ.)</div>
+        <div>สงกรานต์ + ชดเชยจันทร์ = 5 วัน</div>
+        <div class="ev-tip">ลา 18-19 = 9 วัน (กลยุทธ์ดีสุดในปี)</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">1 พ.ค. 2028 (จันทร์)</div>
+        <div>แรงงาน = 3 วัน เสาร์-จันทร์</div>
+        <div class="ev-tip">เกาะอันดามันก่อนปิด</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">4 พ.ค. 2028 (พฤหัส)</div>
+        <div>ฉัตรมงคล → ลา 5 ศ. = 4 วัน</div>
+        <div class="ev-tip">ต่อจากแรงงานได้</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">28-30 ก.ค. 2028 (ศ.-อา.)</div>
+        <div>ร.10 + อาสาฬหบูชา + เข้าพรรษา = 3 วัน</div>
+        <div class="ev-tip">ลา 31 จ. = 4 วัน</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">12 ส.ค. 2028 (เสาร์)</div>
+        <div>วันแม่ → ชดเชย จ. = 3 วัน</div>
+        <div class="ev-tip">ทริปสั้น เขาใหญ่/หน้าฝน</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">21-23 ต.ค. 2028 (ส.-จ.)</div>
+        <div>ปิยมหาราช (จ.) = 3 วัน</div>
+        <div class="ev-tip">เกาหลีใบไม้แดงพีค</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">5 ธ.ค. 2028 (อังคาร)</div>
+        <div>วันพ่อ → ลา 4 จ. = 4 วัน</div>
+        <div class="ev-tip">ปลายปีหน้าหนาว</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="year-events-section hidden" id="events-2029">
+    <h3>🌟 ปี 2029 - วันหยุดยาว</h3>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="ev-date">1 ม.ค. 2029 (จันทร์)</div>
+        <div>ปีใหม่ = 3 วัน เสาร์-จันทร์</div>
+        <div class="ev-tip">ลา 2-5 ม.ค. = 9 วัน!</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">6-8 เม.ย. 2029 (ศ.-อา.)</div>
+        <div>วันจักรี = 3 วันธรรมชาติ</div>
+        <div class="ev-tip">ญี่ปุ่นซากุระ/เกาหลี</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 13-16 เม.ย. 2029 (ศ.-จ.)</div>
+        <div>สงกรานต์ + ชดเชยจันทร์ = 4 วัน</div>
+        <div class="ev-tip">ลา 12+17-19 = 9 วัน ยุโรป</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">1 พ.ค. 2029 (อังคาร)</div>
+        <div>แรงงาน → ลา 30 เม.ย. = 4 วัน</div>
+        <div class="ev-tip">ทะเลก่อนเข้าฝน</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">4-6 พ.ค. 2029 (ศ.-อา.)</div>
+        <div>ฉัตรมงคล = 3 วัน</div>
+        <div class="ev-tip">เกาะลิเป๊ปิดท้ายฤดู</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">28-30 ก.ค. 2029 (ส.-จ.)</div>
+        <div>ร.10 + ชดเชย จ. = 3 วัน</div>
+        <div class="ev-tip">ลา 31 อ.-3 ส.ค. = 9 วัน</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">23 ต.ค. 2029 (อังคาร)</div>
+        <div>ปิยมหาราช → ลา 22 จ. = 4 วัน</div>
+        <div class="ev-tip">เกาหลีใบไม้แดง</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">5-9 ธ.ค. 2029 (พ.-อา.)</div>
+        <div>วันพ่อ + รัฐธรรมนูญใกล้กัน</div>
+        <div class="ev-tip">ลา 6-7 = 9 วัน ทริปยาว ธ.ค.</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">31 ธ.ค. 2029 (จันทร์)</div>
+        <div>สิ้นปี = 3 วัน</div>
+        <div class="ev-tip">ปีใหม่ตปท. เกาหลี/ญี่ปุ่น</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="year-events-section hidden" id="events-2030">
+    <h3>🌟 ปี 2030 - วันหยุดยาว</h3>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="ev-date">1 ม.ค. 2030 (อังคาร)</div>
+        <div>ปีใหม่ → ลา 31 ธ.ค. = 6 วัน</div>
+        <div class="ev-tip">ลา 2-4 ม.ค. = 9 วัน!</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">6-8 เม.ย. 2030 (ส.-จ.)</div>
+        <div>วันจักรี + ชดเชยจันทร์ = 3 วัน</div>
+        <div class="ev-tip">ลา 9-12 เม.ย. ต่อสงกรานต์</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 13-16 เม.ย. 2030 (ส.-อ.)</div>
+        <div>สงกรานต์ + ชดเชยอังคาร = 4 วัน</div>
+        <div class="ev-tip">ลา 17-19 = 9 วัน ทริปยาวสุดในปี</div>
+      </div>
+      <div class="event-item long">
+        <div class="ev-date">1 พ.ค. 2030 (พุธ)</div>
+        <div>แรงงาน → ลา 30 เม.ย.+ 2 พ.ค. = 5 วัน</div>
+        <div class="ev-tip">เกาะอันดามันใกล้ปิด</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">4 พ.ค. 2030 (เสาร์)</div>
+        <div>ฉัตรมงคล → ชดเชยจันทร์ = 3 วัน</div>
+        <div class="ev-tip">ทริปสั้นในประเทศ</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">12 ส.ค. 2030 (จันทร์)</div>
+        <div>วันแม่ = 3 วัน เสาร์-จันทร์</div>
+        <div class="ev-tip">ทริปเขาใหญ่/ปาย</div>
+      </div>
+      <div class="event-item star">
+        <div class="ev-date">⭐ 21-25 ต.ค. 2030 (จ.-ศ.)</div>
+        <div>ปิยมหาราช (พ.) + วันหยุดเสาร์ก่อน-อา.หลัง</div>
+        <div class="ev-tip">ลา 21-22+24-25 = 9 วัน เกาหลีใบไม้แดง</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">5 ธ.ค. 2030 (พฤหัส)</div>
+        <div>วันพ่อ → ลา 6 ศ. = 4 วัน</div>
+        <div class="ev-tip">เริ่มหน้าหนาวเหนือ</div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date">10 ธ.ค. 2030 (อังคาร)</div>
+        <div>รัฐธรรมนูญ → ลา 9 จ. = 4 วัน</div>
+        <div class="ev-tip">เชียงใหม่ ภูชี้ฟ้า</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#A78BFA;margin-top:18px;font-size:0.85em;font-style:italic;">
+    💡 หมายเหตุ: วันหยุดทางพุทธศาสนา (มาฆบูชา / วิสาขบูชา / อาสาฬหบูชา) ใช้ปฏิทินจันทรคติ — ตรวจสอบประกาศ ครม. ทุกปี
+  </p>
+</div>
 
 <div class="season-tabs">
   <button class="tab active" data-s="summer" onclick="show('summer')">☀️ ฤดูร้อน<br><small>มี.ค. - พ.ค.</small></button>
@@ -520,6 +1034,14 @@ function show(id) {
   document.querySelectorAll('.tab').forEach(e => e.classList.remove('active'));
   document.getElementById(id).classList.remove('hidden');
   document.querySelector('[data-s="'+id+'"]').classList.add('active');
+}
+
+function showYear(ev, yr) {
+  document.querySelectorAll('.year-events-section').forEach(e => e.classList.add('hidden'));
+  const target = document.getElementById('events-' + yr);
+  if (target) target.classList.remove('hidden');
+  document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+  if (ev && ev.target) ev.target.classList.add('active');
 }
 
 function openModal(id) {
