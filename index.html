@@ -230,6 +230,83 @@
   .event-item .ev-date { font-weight: 700; color: #7B5BA6; margin-bottom: 4px; }
   .event-item .ev-tip { color: #B8763D; font-size: 0.85em; margin-top: 5px; font-style: italic; }
 
+  /* International Calendar */
+  .intl-calendar {
+    background: rgba(255,255,255,0.92); border-radius: 22px; padding: 25px;
+    margin-bottom: 25px; box-shadow: 0 10px 30px rgba(167,139,250,0.18);
+    border: 2px solid rgba(255,255,255,0.6); backdrop-filter: blur(10px);
+  }
+  .intl-calendar h2 { font-size: 1.5em; color: #7B5BA6; margin-bottom: 8px; }
+  .intl-calendar .intl-sub { color: #A78BFA; margin-bottom: 18px; font-size: 0.95em; }
+  .country-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .c-tab {
+    padding: 10px 18px; background: linear-gradient(135deg,#FFF0F5,#F0E5FF);
+    border: 2px solid #FFE5EC; border-radius: 20px; cursor: pointer;
+    font-weight: 600; color: #7B5BA6; transition: all 0.3s; font-size: 0.95em;
+  }
+  .c-tab:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(167,139,250,0.2); }
+  .c-tab.active {
+    background: linear-gradient(135deg,#FFB6D5,#C7B8EA);
+    color: white; border-color: transparent;
+    box-shadow: 0 6px 15px rgba(255,182,213,0.4);
+  }
+  .country-content.hidden { display: none; }
+  .year-block { margin-bottom: 22px; }
+  .year-block h4 {
+    font-size: 1.1em; color: #7B5BA6; padding: 9px 16px;
+    background: linear-gradient(135deg,#FFE5EC,#F0E5FF);
+    border-radius: 12px; margin-bottom: 12px;
+    border-left: 5px solid #FFB6D5;
+  }
+  .mini-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;
+  }
+  .mini-holiday {
+    padding: 10px 13px; background: linear-gradient(135deg,#E8F8F0,#D4F1E1);
+    border-radius: 11px; border-left: 4px solid #88D8B0;
+    font-size: 0.9em;
+  }
+  .mini-holiday.special {
+    background: linear-gradient(135deg,#FFE5EC,#FFCCD9);
+    border-left-color: #FF9FB5;
+  }
+  .mini-holiday.gold {
+    background: linear-gradient(135deg,#FFF9E6,#FFE9D5);
+    border-left-color: #FFD89B;
+  }
+  .mini-holiday.starred {
+    background: linear-gradient(135deg,#F0E5FF,#FFE5EC);
+    border-left-color: #C7B8EA;
+  }
+  .mini-holiday .h-date { font-weight: 700; color: #5B4B8A; margin-bottom: 2px; }
+  .mini-holiday .h-name { color: #6B5B8A; font-size: 0.92em; }
+  .mini-holiday .h-tip { color: #B8763D; font-size: 0.8em; margin-top: 3px; font-style: italic; }
+
+  .festival-section { margin-bottom: 22px; }
+  .festival-section h3 {
+    color: #7B5BA6; font-size: 1.15em; margin-bottom: 12px;
+    padding: 10px 18px; border-radius: 14px;
+    background: linear-gradient(135deg,#FFE5EC,#F0E5FF);
+    border-left: 5px solid #FFB6D5;
+  }
+  .festival-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+  }
+  .festival-card {
+    padding: 14px 16px; background: white;
+    border-radius: 14px; border-top: 4px solid #FFB6D5;
+    box-shadow: 0 3px 10px rgba(167,139,250,0.12);
+    transition: all 0.3s;
+  }
+  .festival-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(167,139,250,0.25); }
+  .festival-card:nth-child(2n) { border-top-color: #C7B8EA; }
+  .festival-card:nth-child(3n) { border-top-color: #88D8B0; }
+  .festival-card:nth-child(4n) { border-top-color: #FFD89B; }
+  .festival-card .fest-flag { font-size: 1.6em; }
+  .festival-card .fest-name { font-weight: 700; color: #5B4B8A; margin: 4px 0; font-size: 1.02em; }
+  .festival-card .fest-when { color: #E879A8; font-weight: 600; font-size: 0.88em; margin-bottom: 6px; }
+  .festival-card .fest-desc { color: #6B5B8A; font-size: 0.86em; line-height: 1.55; }
+
   /* Modal Styles */
   .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -1002,6 +1079,297 @@
   </div>
 </div>
 
+<div class="intl-calendar">
+  <h2>🌐 ปฏิทินวันหยุดนานาชาติ + เทศกาลโลก (2026 - 2030)</h2>
+  <p class="intl-sub">วันหยุดของไทย/จีน/ญี่ปุ่น/ยุโรป + เทศกาลยอดนิยมทั่วโลก สำหรับวางแผนเที่ยวล่วงหน้า</p>
+
+  <div class="country-tabs">
+    <button class="c-tab active" onclick="showCountry(event,'th')">🇹🇭 ไทย</button>
+    <button class="c-tab" onclick="showCountry(event,'cn')">🇨🇳 จีน</button>
+    <button class="c-tab" onclick="showCountry(event,'jp')">🇯🇵 ญี่ปุ่น</button>
+    <button class="c-tab" onclick="showCountry(event,'eu')">🇪🇺 ยุโรป</button>
+    <button class="c-tab" onclick="showCountry(event,'festivals')">🎉 เทศกาลโลก</button>
+  </div>
+
+  <div class="country-content" id="c-th">
+    <div class="year-block">
+      <h4>🇹🇭 ปี 2026 (หลัง พ.ค.)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 มิ.ย. (จ.)</div><div class="h-name">ชดเชยวิสาขบูชา</div></div>
+        <div class="mini-holiday"><div class="h-date">3 มิ.ย. (พ.)</div><div class="h-name">เฉลิมพระชนมพรรษาราชินี</div></div>
+        <div class="mini-holiday gold"><div class="h-date">28-30 ก.ค.</div><div class="h-name">ร.10 + อาสาฬหบูชา + เข้าพรรษา</div><div class="h-tip">ลา 27+31 = 9 วัน!</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ส.ค. (พ.)</div><div class="h-name">วันแม่</div></div>
+        <div class="mini-holiday"><div class="h-date">13 ต.ค. (อ.)</div><div class="h-name">วันคล้ายวันสวรรคต ร.9</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ต.ค. (ศ.)</div><div class="h-name">ปิยมหาราช</div></div>
+        <div class="mini-holiday"><div class="h-date">5 ธ.ค. (ส.)</div><div class="h-name">วันพ่อ</div></div>
+        <div class="mini-holiday"><div class="h-date">10 ธ.ค. (พฤ.)</div><div class="h-name">วันรัฐธรรมนูญ</div></div>
+        <div class="mini-holiday"><div class="h-date">31 ธ.ค. (พฤ.)</div><div class="h-name">สิ้นปี</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇹🇭 ปี 2027</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค. (ศ.)</div><div class="h-name">ปีใหม่</div></div>
+        <div class="mini-holiday"><div class="h-date">~ก.พ.</div><div class="h-name">มาฆบูชา</div></div>
+        <div class="mini-holiday"><div class="h-date">6 เม.ย. (อ.)</div><div class="h-name">วันจักรี</div></div>
+        <div class="mini-holiday starred"><div class="h-date">13-15 เม.ย.</div><div class="h-name">⭐ สงกรานต์</div><div class="h-tip">ลา 1 = 9 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">1 พ.ค. (ส.)</div><div class="h-name">วันแรงงาน</div></div>
+        <div class="mini-holiday"><div class="h-date">4 พ.ค. (อ.)</div><div class="h-name">ฉัตรมงคล</div></div>
+        <div class="mini-holiday"><div class="h-date">~พ.ค.</div><div class="h-name">วิสาขบูชา</div></div>
+        <div class="mini-holiday"><div class="h-date">3 มิ.ย. (พฤ.)</div><div class="h-name">วันราชินี</div></div>
+        <div class="mini-holiday gold"><div class="h-date">28-30 ก.ค.</div><div class="h-name">ร.10 + อาสาฬหบูชา + เข้าพรรษา</div><div class="h-tip">ลา 1-2 = 9 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ส.ค. (พฤ.)</div><div class="h-name">วันแม่</div></div>
+        <div class="mini-holiday"><div class="h-date">13 ต.ค. (พ.)</div><div class="h-name">ร.9</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ต.ค. (ส.)</div><div class="h-name">ปิยมหาราช</div></div>
+        <div class="mini-holiday"><div class="h-date">5 ธ.ค. (อา.)</div><div class="h-name">วันพ่อ (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">10 ธ.ค. (ศ.)</div><div class="h-name">รัฐธรรมนูญ</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇹🇭 ปี 2028 (ปีอธิกสุรทิน Leap)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค. (ส.) → 3 ม.ค.</div><div class="h-name">ปีใหม่ (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">6 เม.ย. (พฤ.)</div><div class="h-name">วันจักรี</div></div>
+        <div class="mini-holiday starred"><div class="h-date">13-17 เม.ย.</div><div class="h-name">⭐ สงกรานต์ + ชดเชยจันทร์</div><div class="h-tip">ลา 18-19 = 9 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">1 พ.ค. (จ.)</div><div class="h-name">แรงงาน</div></div>
+        <div class="mini-holiday"><div class="h-date">4 พ.ค. (พฤ.)</div><div class="h-name">ฉัตรมงคล</div></div>
+        <div class="mini-holiday gold"><div class="h-date">28-30 ก.ค.</div><div class="h-name">ร.10 + อาสาฬหบูชา</div><div class="h-tip">ลา 31 = 4 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ส.ค. (ส.) → 14</div><div class="h-name">วันแม่ (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">13 ต.ค. (ศ.)</div><div class="h-name">ร.9</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ต.ค. (จ.)</div><div class="h-name">ปิยมหาราช</div></div>
+        <div class="mini-holiday"><div class="h-date">5 ธ.ค. (อ.)</div><div class="h-name">วันพ่อ</div></div>
+        <div class="mini-holiday"><div class="h-date">10 ธ.ค. (อา.) → 11</div><div class="h-name">รัฐธรรมนูญ (ชดเชย จ.)</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇹🇭 ปี 2029</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค. (จ.)</div><div class="h-name">ปีใหม่</div></div>
+        <div class="mini-holiday"><div class="h-date">6 เม.ย. (ศ.)</div><div class="h-name">วันจักรี</div></div>
+        <div class="mini-holiday starred"><div class="h-date">13-16 เม.ย.</div><div class="h-name">⭐ สงกรานต์ + ชดเชย</div><div class="h-tip">ลา 4 ชั้น = 9 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">1 พ.ค. (อ.)</div><div class="h-name">แรงงาน</div></div>
+        <div class="mini-holiday"><div class="h-date">4 พ.ค. (ศ.)</div><div class="h-name">ฉัตรมงคล</div></div>
+        <div class="mini-holiday gold"><div class="h-date">28-30 ก.ค. (ส.-จ.)</div><div class="h-name">ร.10 + อาสาฬหบูชา + ชดเชย</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ส.ค. (อา.) → 13</div><div class="h-name">วันแม่ (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">13 ต.ค. (ส.) → 15</div><div class="h-name">ร.9 (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ต.ค. (อ.)</div><div class="h-name">ปิยมหาราช</div></div>
+        <div class="mini-holiday"><div class="h-date">5 ธ.ค. (พ.)</div><div class="h-name">วันพ่อ</div></div>
+        <div class="mini-holiday"><div class="h-date">10 ธ.ค. (จ.)</div><div class="h-name">รัฐธรรมนูญ</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇹🇭 ปี 2030</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค. (อ.)</div><div class="h-name">ปีใหม่</div></div>
+        <div class="mini-holiday"><div class="h-date">6 เม.ย. (ส.) → 8</div><div class="h-name">วันจักรี (ชดเชย จ.)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">13-16 เม.ย.</div><div class="h-name">⭐ สงกรานต์ + ชดเชยอังคาร</div><div class="h-tip">ลา 17-19 = 9 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">1 พ.ค. (พ.)</div><div class="h-name">แรงงาน</div></div>
+        <div class="mini-holiday"><div class="h-date">4 พ.ค. (ส.) → 6</div><div class="h-name">ฉัตรมงคล (ชดเชย จ.)</div></div>
+        <div class="mini-holiday gold"><div class="h-date">28-30 ก.ค. (อา.-อ.)</div><div class="h-name">ร.10 + ชดเชย จ. + อาสาฬห</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ส.ค. (จ.)</div><div class="h-name">วันแม่</div></div>
+        <div class="mini-holiday"><div class="h-date">13 ต.ค. (อา.) → 14</div><div class="h-name">ร.9 (ชดเชย จ.)</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ต.ค. (พ.)</div><div class="h-name">ปิยมหาราช</div></div>
+        <div class="mini-holiday"><div class="h-date">5 ธ.ค. (พฤ.)</div><div class="h-name">วันพ่อ</div></div>
+        <div class="mini-holiday"><div class="h-date">10 ธ.ค. (อ.)</div><div class="h-name">รัฐธรรมนูญ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-content hidden" id="c-cn">
+    <p style="color:#A78BFA;margin-bottom:15px;font-size:0.9em;">🐉 ตรุษจีน + Golden Week (1-7 ต.ค.) เป็นช่วงคนจีนเที่ยวเยอะมาก — ราคาขึ้น/คนแน่น ควรหลีกเลี่ยงหรือจองล่วงหน้านาน</p>
+    <div class="year-block">
+      <h4>🇨🇳 ปี 2026 (ปีม้า 🐴)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค.</div><div class="h-name">New Year (元旦)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">17-23 ก.พ.</div><div class="h-name">⭐ ตรุษจีน 7 วัน (春节)</div><div class="h-tip">หลีกเลี่ยง! แพง+แน่น</div></div>
+        <div class="mini-holiday"><div class="h-date">4-6 เม.ย.</div><div class="h-name">เชงเม้ง (清明节)</div></div>
+        <div class="mini-holiday gold"><div class="h-date">1-5 พ.ค.</div><div class="h-name">Labor Day 5 วัน (劳动节)</div></div>
+        <div class="mini-holiday"><div class="h-date">19-21 มิ.ย.</div><div class="h-name">เทศกาลตรุษหวยซือ (端午节)</div></div>
+        <div class="mini-holiday"><div class="h-date">25 ก.ย.</div><div class="h-name">ไหว้พระจันทร์ (中秋节)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">1-7 ต.ค.</div><div class="h-name">⭐ Golden Week (国庆节)</div><div class="h-tip">หลีกเลี่ยง! 1.5 พันล้านคนเที่ยว</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇨🇳 ปี 2027 (ปีแพะ 🐐)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday starred"><div class="h-date">6-12 ก.พ.</div><div class="h-name">⭐ ตรุษจีน 7 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">4-6 เม.ย.</div><div class="h-name">เชงเม้ง</div></div>
+        <div class="mini-holiday gold"><div class="h-date">1-5 พ.ค.</div><div class="h-name">Labor Day Golden Week</div></div>
+        <div class="mini-holiday"><div class="h-date">9-11 มิ.ย.</div><div class="h-name">ตรุษหวยซือ</div></div>
+        <div class="mini-holiday"><div class="h-date">15 ก.ย.</div><div class="h-name">ไหว้พระจันทร์</div></div>
+        <div class="mini-holiday starred"><div class="h-date">1-7 ต.ค.</div><div class="h-name">⭐ Golden Week</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇨🇳 ปี 2028 (ปีลิง 🐒)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday starred"><div class="h-date">26 ม.ค. - 1 ก.พ.</div><div class="h-name">⭐ ตรุษจีน 7 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">4-6 เม.ย.</div><div class="h-name">เชงเม้ง</div></div>
+        <div class="mini-holiday gold"><div class="h-date">1-5 พ.ค.</div><div class="h-name">Labor Day</div></div>
+        <div class="mini-holiday"><div class="h-date">28-30 พ.ค.</div><div class="h-name">ตรุษหวยซือ</div></div>
+        <div class="mini-holiday starred"><div class="h-date">1-7 ต.ค.</div><div class="h-name">⭐ Golden Week + ไหว้พระจันทร์ ซ้อน</div><div class="h-tip">หยุดยาว 8 วัน!</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇨🇳 ปี 2029 (ปีไก่ 🐓)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday starred"><div class="h-date">13-19 ก.พ.</div><div class="h-name">⭐ ตรุษจีน 7 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">4-6 เม.ย.</div><div class="h-name">เชงเม้ง</div></div>
+        <div class="mini-holiday gold"><div class="h-date">1-5 พ.ค.</div><div class="h-name">Labor Day</div></div>
+        <div class="mini-holiday"><div class="h-date">16-18 มิ.ย.</div><div class="h-name">ตรุษหวยซือ</div></div>
+        <div class="mini-holiday"><div class="h-date">22 ก.ย.</div><div class="h-name">ไหว้พระจันทร์</div></div>
+        <div class="mini-holiday starred"><div class="h-date">1-7 ต.ค.</div><div class="h-name">⭐ Golden Week</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🇨🇳 ปี 2030 (ปีหมา 🐕)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday starred"><div class="h-date">3-9 ก.พ.</div><div class="h-name">⭐ ตรุษจีน 7 วัน</div></div>
+        <div class="mini-holiday"><div class="h-date">4-6 เม.ย.</div><div class="h-name">เชงเม้ง</div></div>
+        <div class="mini-holiday gold"><div class="h-date">1-5 พ.ค.</div><div class="h-name">Labor Day</div></div>
+        <div class="mini-holiday"><div class="h-date">5-7 มิ.ย.</div><div class="h-name">ตรุษหวยซือ</div></div>
+        <div class="mini-holiday"><div class="h-date">12 ก.ย.</div><div class="h-name">ไหว้พระจันทร์</div></div>
+        <div class="mini-holiday starred"><div class="h-date">1-7 ต.ค.</div><div class="h-name">⭐ Golden Week</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-content hidden" id="c-jp">
+    <p style="color:#A78BFA;margin-bottom:15px;font-size:0.9em;">⛩️ Golden Week (29 เม.ย.-5 พ.ค.) + Obon (กลาง ส.ค.) + ปีใหม่ = ช่วงคนญี่ปุ่นเที่ยวในประเทศ ราคาแพง+คนแน่น</p>
+    <div class="year-block">
+      <h4>🇯🇵 วันหยุดประจำปี (เหมือนทุกปี 2026-2030)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค.</div><div class="h-name">วันปีใหม่ (元日)</div><div class="h-tip">หยุดยาวรวม 3-5 ม.ค.</div></div>
+        <div class="mini-holiday"><div class="h-date">2nd จ. ม.ค.</div><div class="h-name">วันบรรลุนิติภาวะ (成人の日)</div></div>
+        <div class="mini-holiday"><div class="h-date">11 ก.พ.</div><div class="h-name">วันสถาปนา (建国記念日)</div></div>
+        <div class="mini-holiday"><div class="h-date">23 ก.พ.</div><div class="h-name">วันคล้ายวันพระราชสมภพ</div></div>
+        <div class="mini-holiday"><div class="h-date">~20 มี.ค.</div><div class="h-name">วิษุวัตฤดูใบไม้ผลิ (春分の日)</div></div>
+        <div class="mini-holiday gold"><div class="h-date">29 เม.ย.</div><div class="h-name">Showa Day (เริ่ม Golden Week)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">⭐ 3-5 พ.ค.</div><div class="h-name">Golden Week Peak</div><div class="h-tip">หลีกเลี่ยง! แพง+แน่น</div></div>
+        <div class="mini-holiday"><div class="h-date">3rd จ. ก.ค.</div><div class="h-name">วันทะเล (海の日)</div></div>
+        <div class="mini-holiday"><div class="h-date">11 ส.ค.</div><div class="h-name">วันภูเขา (山の日)</div></div>
+        <div class="mini-holiday gold"><div class="h-date">⭐ 13-16 ส.ค.</div><div class="h-name">Obon (อุบล - ไม่ official แต่หยุด)</div><div class="h-tip">หลีกเลี่ยง! ตั๋วในประเทศแพงสุด</div></div>
+        <div class="mini-holiday"><div class="h-date">3rd จ. ก.ย.</div><div class="h-name">วันเคารพผู้สูงอายุ</div></div>
+        <div class="mini-holiday"><div class="h-date">~23 ก.ย.</div><div class="h-name">วิษุวัตฤดูใบไม้ร่วง</div></div>
+        <div class="mini-holiday"><div class="h-date">2nd จ. ต.ค.</div><div class="h-name">วันกีฬา (スポーツの日)</div></div>
+        <div class="mini-holiday"><div class="h-date">3 พ.ย.</div><div class="h-name">วันวัฒนธรรม (文化の日)</div></div>
+        <div class="mini-holiday"><div class="h-date">23 พ.ย.</div><div class="h-name">วันแรงงาน (勤労感謝)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">⭐ 29 ธ.ค. - 3 ม.ค.</div><div class="h-name">หยุดส่งท้ายปี</div><div class="h-tip">ช่วงดี: 4-12 ม.ค. ร้านเปิดแล้ว+คนน้อย</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>📅 Easter eggs ที่นักท่องเที่ยวควรรู้</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">ปลาย มี.ค.-ต้น เม.ย.</div><div class="h-name">🌸 Sakura Peak (โตเกียว/โอซาก้า)</div></div>
+        <div class="mini-holiday"><div class="h-date">ปลาย เม.ย.-ต้น พ.ค.</div><div class="h-name">🌸 Sakura ฮอกไกโด</div></div>
+        <div class="mini-holiday"><div class="h-date">กลาง มิ.ย.-ปลาย ก.ค.</div><div class="h-name">💜 Lavender ฮอกไกโด</div></div>
+        <div class="mini-holiday"><div class="h-date">ก.ค.-ส.ค.</div><div class="h-name">🎆 Fireworks Festivals (ทุกเมือง)</div></div>
+        <div class="mini-holiday"><div class="h-date">กลาง พ.ย.-ต้น ธ.ค.</div><div class="h-name">🍁 Momiji เกียวโต/นิกโก้</div></div>
+        <div class="mini-holiday"><div class="h-date">ต้น ก.พ.</div><div class="h-name">❄️ Sapporo Snow Festival</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-content hidden" id="c-eu">
+    <p style="color:#A78BFA;margin-bottom:15px;font-size:0.9em;">🏰 อีสเตอร์เป็นช่วงคนยุโรปเดินทาง (วันที่เปลี่ยนทุกปี ตามจันทรคติ) - ราคาขึ้น 30-50%</p>
+    <div class="year-block">
+      <h4>🇪🇺 วันหยุดหลัก (เหมือนกันหลายประเทศ)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">1 ม.ค.</div><div class="h-name">New Year's Day</div></div>
+        <div class="mini-holiday"><div class="h-date">6 ม.ค.</div><div class="h-name">Epiphany (สเปน/อิตาลี/เยอรมนี)</div></div>
+        <div class="mini-holiday starred"><div class="h-date">⭐ 1 พ.ค.</div><div class="h-name">Labour Day (ทุกประเทศ)</div></div>
+        <div class="mini-holiday"><div class="h-date">15 ส.ค.</div><div class="h-name">Assumption (คาทอลิก)</div></div>
+        <div class="mini-holiday"><div class="h-date">1 พ.ย.</div><div class="h-name">All Saints' Day</div></div>
+        <div class="mini-holiday gold"><div class="h-date">24-26 ธ.ค.</div><div class="h-name">⭐ Christmas Eve + Day + Boxing Day</div><div class="h-tip">ร้านปิดเกือบหมด ตปท. ไม่ค่อยแนะนำเที่ยว</div></div>
+        <div class="mini-holiday"><div class="h-date">31 ธ.ค.</div><div class="h-name">New Year's Eve</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>✝️ Easter (เปลี่ยนทุกปี - คาทอลิก)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday starred"><div class="h-date">3-6 เม.ย. 2026</div><div class="h-name">⭐ Easter 2026 (ศุกร์-จันทร์)</div><div class="h-tip">ห้องแพงสุด</div></div>
+        <div class="mini-holiday starred"><div class="h-date">26-29 มี.ค. 2027</div><div class="h-name">⭐ Easter 2027</div></div>
+        <div class="mini-holiday starred"><div class="h-date">14-17 เม.ย. 2028</div><div class="h-name">⭐ Easter 2028 ใกล้สงกรานต์!</div></div>
+        <div class="mini-holiday starred"><div class="h-date">30 มี.ค.-2 เม.ย. 2029</div><div class="h-name">⭐ Easter 2029</div></div>
+        <div class="mini-holiday starred"><div class="h-date">19-22 เม.ย. 2030</div><div class="h-name">⭐ Easter 2030</div></div>
+      </div>
+    </div>
+    <div class="year-block">
+      <h4>🌹 วันหยุดเฉพาะประเทศ (น่าสนใจ)</h4>
+      <div class="mini-grid">
+        <div class="mini-holiday"><div class="h-date">17 มี.ค.</div><div class="h-name">🇮🇪 St. Patrick's Day (ไอร์แลนด์)</div></div>
+        <div class="mini-holiday"><div class="h-date">27 เม.ย.</div><div class="h-name">🇳🇱 King's Day (ฮอลแลนด์)</div><div class="h-tip">งานสีส้มทั่วเมือง</div></div>
+        <div class="mini-holiday"><div class="h-date">14 ก.ค.</div><div class="h-name">🇫🇷 Bastille Day (ฝรั่งเศส)</div></div>
+        <div class="mini-holiday"><div class="h-date">1 ส.ค.</div><div class="h-name">🇨🇭 Swiss National Day</div></div>
+        <div class="mini-holiday"><div class="h-date">3 ต.ค.</div><div class="h-name">🇩🇪 Unity Day (เยอรมนี)</div></div>
+        <div class="mini-holiday"><div class="h-date">5-6 ธ.ค.</div><div class="h-name">🇳🇱 Sinterklaas (ฮอลแลนด์)</div></div>
+        <div class="mini-holiday"><div class="h-date">26 ธ.ค.</div><div class="h-name">🇬🇧 Boxing Day (อังกฤษ)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="country-content hidden" id="c-festivals">
+    <p style="color:#A78BFA;margin-bottom:18px;font-size:0.95em;">🎉 เทศกาลที่นักเดินทางทั่วโลกตามไปร่วม จัดกลุ่มตามฤดูเพื่อง่ายในการวางแผน</p>
+
+    <div class="festival-section">
+      <h3>🌸 ฤดูใบไม้ผลิ (มี.ค. - พ.ค.)</h3>
+      <div class="festival-grid">
+        <div class="festival-card"><div class="fest-flag">🇯🇵</div><div class="fest-name">Hanami ชมซากุระ</div><div class="fest-when">ปลาย มี.ค. - ต้น เม.ย.</div><div class="fest-desc">เทศกาลชมดอกซากุระทั่วประเทศ ปาร์ตี้ใต้ต้นไม้</div></div>
+        <div class="festival-card"><div class="fest-flag">🇰🇷</div><div class="fest-name">Jinhae Cherry Blossom</div><div class="fest-when">1-10 เม.ย.</div><div class="fest-desc">เทศกาลซากุระใหญ่สุดของเกาหลีที่ปูซาน อุโมงค์ซากุระ Romance Bridge</div></div>
+        <div class="festival-card"><div class="fest-flag">🇳🇱</div><div class="fest-name">Keukenhof Tulips</div><div class="fest-when">22 มี.ค. - 11 พ.ค.</div><div class="fest-desc">สวนทิวลิป 7 ล้านดอก เปิดเฉพาะใบไม้ผลิเท่านั้น</div></div>
+        <div class="festival-card"><div class="fest-flag">🇮🇪</div><div class="fest-name">St. Patrick's Day</div><div class="fest-when">17 มี.ค.</div><div class="fest-desc">เทศกาลสีเขียวทั่วเมือง พาเหรดที่ดับลิน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇮🇳</div><div class="fest-name">Holi เทศกาลสาดสี</div><div class="fest-when">~มี.ค. (จันทรคติ)</div><div class="fest-desc">สาดสีฉลองฤดูใบไม้ผลิ - Mathura, Vrindavan, Delhi</div></div>
+        <div class="festival-card"><div class="fest-flag">🇹🇭</div><div class="fest-name">สงกรานต์</div><div class="fest-when">13-15 เม.ย.</div><div class="fest-desc">เล่นน้ำเล่นแป้งทั่วประเทศ - เชียงใหม่ + ข้าวสาร = ใหญ่สุด</div></div>
+        <div class="festival-card"><div class="fest-flag">🇫🇷</div><div class="fest-name">Cannes Film Festival</div><div class="fest-when">กลาง พ.ค.</div><div class="fest-desc">เทศกาลภาพยนตร์ระดับโลก ดารามาเดินพรมแดง</div></div>
+        <div class="festival-card"><div class="fest-flag">🇳🇱</div><div class="fest-name">King's Day</div><div class="fest-when">27 เม.ย.</div><div class="fest-desc">ทั้งเมืองสีส้ม ปาร์ตี้บนคลอง Amsterdam</div></div>
+      </div>
+    </div>
+
+    <div class="festival-section">
+      <h3>☀️ ฤดูร้อน (มิ.ย. - ส.ค.)</h3>
+      <div class="festival-grid">
+        <div class="festival-card"><div class="fest-flag">🇬🇧</div><div class="fest-name">Wimbledon</div><div class="fest-when">ปลาย มิ.ย. - ต้น ก.ค.</div><div class="fest-desc">เทนนิสแกรนด์สแลม ใส่ชุดสีขาว ดื่ม Pimm's</div></div>
+        <div class="festival-card"><div class="fest-flag">🇪🇸</div><div class="fest-name">Running of the Bulls</div><div class="fest-when">7-14 ก.ค.</div><div class="fest-desc">San Fermín Pamplona วิ่งหนีวัว 8 วัน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇫🇷</div><div class="fest-name">Bastille Day</div><div class="fest-when">14 ก.ค.</div><div class="fest-desc">พาเหรดทหาร พลุที่หอไอเฟล</div></div>
+        <div class="festival-card"><div class="fest-flag">🇺🇸</div><div class="fest-name">Independence Day</div><div class="fest-when">4 ก.ค.</div><div class="fest-desc">พลุไฟทั่วประเทศ บาร์บีคิว BBQ</div></div>
+        <div class="festival-card"><div class="fest-flag">🇪🇸</div><div class="fest-name">La Tomatina</div><div class="fest-when">พุธสุดท้ายของ ส.ค.</div><div class="fest-desc">สงครามมะเขือเทศ Buñol 1 ชั่วโมง</div></div>
+        <div class="festival-card"><div class="fest-flag">🇬🇧</div><div class="fest-name">Edinburgh Fringe</div><div class="fest-when">ส.ค.</div><div class="fest-desc">เทศกาลศิลปะ Comedy ใหญ่สุดในโลก</div></div>
+        <div class="festival-card"><div class="fest-flag">🇺🇸</div><div class="fest-name">Burning Man</div><div class="fest-when">ปลาย ส.ค. - ต้น ก.ย.</div><div class="fest-desc">เทศกาลศิลปะกลางทะเลทราย Nevada</div></div>
+        <div class="festival-card"><div class="fest-flag">🇯🇵</div><div class="fest-name">Hanabi 🎆</div><div class="fest-when">ก.ค. - ส.ค.</div><div class="fest-desc">เทศกาลพลุไฟทั่วญี่ปุ่น Sumida, Naniwa, Nagaoka</div></div>
+      </div>
+    </div>
+
+    <div class="festival-section">
+      <h3>🍁 ฤดูใบไม้ร่วง (ก.ย. - พ.ย.)</h3>
+      <div class="festival-grid">
+        <div class="festival-card"><div class="fest-flag">🇩🇪</div><div class="fest-name">Oktoberfest</div><div class="fest-when">กลาง ก.ย. - ต้น ต.ค.</div><div class="fest-desc">เทศกาลเบียร์ใหญ่สุดในโลก Munich 6 ล้านคน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇮🇳</div><div class="fest-name">Diwali เทศกาลแห่งแสง</div><div class="fest-when">ต.ค. - พ.ย.</div><div class="fest-desc">เทศกาลแห่งแสง ดอกไม้ไฟ ของหวาน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇲🇽</div><div class="fest-name">Día de los Muertos</div><div class="fest-when">1-2 พ.ย.</div><div class="fest-desc">วันแห่งความตาย ขบวนพาเหรดเม็กซิโกซิตี้</div></div>
+        <div class="festival-card"><div class="fest-flag">🇹🇭</div><div class="fest-name">ลอยกระทง + ยี่เป็ง</div><div class="fest-when">~กลาง พ.ย.</div><div class="fest-desc">เชียงใหม่ ปล่อยโคมยี่เป็ง 1 พันลูก</div></div>
+        <div class="festival-card"><div class="fest-flag">🇯🇵</div><div class="fest-name">Momiji ใบไม้แดง</div><div class="fest-when">กลาง พ.ย. - ต้น ธ.ค.</div><div class="fest-desc">เกียวโต/นิกโก้/Arashiyama จุดพีคของสีสัน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇨🇳</div><div class="fest-name">National Day Golden Week</div><div class="fest-when">1-7 ต.ค.</div><div class="fest-desc">⚠️ คนจีนเที่ยว 700 ล้านคน หลีกเลี่ยง!</div></div>
+        <div class="festival-card"><div class="fest-flag">🇺🇸</div><div class="fest-name">Halloween</div><div class="fest-when">31 ต.ค.</div><div class="fest-desc">นิวยอร์ก / Salem MA / Universal Studios</div></div>
+        <div class="festival-card"><div class="fest-flag">🇹🇼</div><div class="fest-name">Mid-Autumn Festival</div><div class="fest-when">ก.ย./ต.ค.</div><div class="fest-desc">ไหว้พระจันทร์ ทานขนมไหว้พระจันทร์ BBQ</div></div>
+      </div>
+    </div>
+
+    <div class="festival-section">
+      <h3>❄️ ฤดูหนาว (ธ.ค. - ก.พ.)</h3>
+      <div class="festival-grid">
+        <div class="festival-card"><div class="fest-flag">🇩🇪</div><div class="fest-name">Christmas Markets</div><div class="fest-when">ปลาย พ.ย. - 23 ธ.ค.</div><div class="fest-desc">Nuremberg, Strasbourg, Vienna ตลาดคริสต์มาส</div></div>
+        <div class="festival-card"><div class="fest-flag">🇺🇸</div><div class="fest-name">Times Square NYE</div><div class="fest-when">31 ธ.ค.</div><div class="fest-desc">นับถอยหลังลูกบอลตก New York</div></div>
+        <div class="festival-card"><div class="fest-flag">🇨🇳</div><div class="fest-name">Harbin Ice Festival</div><div class="fest-when">5 ม.ค. - กลาง ก.พ.</div><div class="fest-desc">เมืองน้ำแข็ง อาคารน้ำแข็งยักษ์ -30°C</div></div>
+        <div class="festival-card"><div class="fest-flag">🇯🇵</div><div class="fest-name">Sapporo Snow Festival</div><div class="fest-when">ต้น ก.พ. (1 สัปดาห์)</div><div class="fest-desc">รูปปั้นหิมะยักษ์ Odori Park</div></div>
+        <div class="festival-card"><div class="fest-flag">🇹🇼</div><div class="fest-name">Pingxi Lantern Festival</div><div class="fest-when">15 วันหลังตรุษจีน</div><div class="fest-desc">ปล่อยโคมลอยใส่คำอธิษฐาน</div></div>
+        <div class="festival-card"><div class="fest-flag">🇧🇷</div><div class="fest-name">Carnival Rio</div><div class="fest-when">ก.พ. (ก่อน Lent 1 สัปดาห์)</div><div class="fest-desc">งานเต้นแซมบ้า 5 วัน ใหญ่สุดในโลก</div></div>
+        <div class="festival-card"><div class="fest-flag">🇮🇹</div><div class="fest-name">Carnevale di Venezia</div><div class="fest-when">ก.พ.</div><div class="fest-desc">เทศกาลหน้ากาก Venice 2 สัปดาห์</div></div>
+        <div class="festival-card"><div class="fest-flag">🇫🇮</div><div class="fest-name">Aurora Season</div><div class="fest-when">ธ.ค. - มี.ค.</div><div class="fest-desc">Lapland บ้านซานต้า + แสงเหนือ + Husky</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
 <div class="tips-section">
   <h2>💡 เคล็ดลับเดินทางสะดวก-ประหยัด-ใช้เวลาน้อย</h2>
   <div class="tips-grid">
@@ -1041,6 +1409,14 @@ function showYear(ev, yr) {
   const target = document.getElementById('events-' + yr);
   if (target) target.classList.remove('hidden');
   document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+  if (ev && ev.target) ev.target.classList.add('active');
+}
+
+function showCountry(ev, c) {
+  document.querySelectorAll('.country-content').forEach(e => e.classList.add('hidden'));
+  const target = document.getElementById('c-' + c);
+  if (target) target.classList.remove('hidden');
+  document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
   if (ev && ev.target) ev.target.classList.add('active');
 }
 
